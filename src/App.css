@@ -507,3 +507,35 @@ HABILIDADES POR EXPERIENCIA
   cursor: not-allowed;
   transform: none;
 }
+/* =========================
+   SESIÓN EN EL HEADER
+========================= */
+
+.header-sesion {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.header-usuario {
+  color: #d8e2f1;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+}
+
+.boton-cerrar-sesion {
+  padding: 8px 14px;
+  border: 1px solid #52617a;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.boton-cerrar-sesion:hover {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+}

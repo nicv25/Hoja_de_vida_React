@@ -1,5 +1,5 @@
 import { useState } from "react";
-import API_URL from "../api";
+import { apiRequest } from "../api";
 
 function ResumenHojaVida({ datos, onVolver }) {
   const [registrando, setRegistrando] = useState(false);
@@ -7,9 +7,9 @@ function ResumenHojaVida({ datos, onVolver }) {
   // Función auxiliar que hace la petición POST y maneja errores.
   // Si el servidor responde con error, lanza una excepción con el mensaje que enseñó Flask.
   const enviarPost = async (ruta, datosCuerpo) => {
-  const respuesta = await fetch(`${API_URL}${ruta}`, {
+  // apiRequest agrega el Content-Type y el token JWT de la sesión
+  const respuesta = await apiRequest(ruta, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(datosCuerpo),
   });
 
