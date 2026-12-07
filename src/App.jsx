@@ -8,6 +8,7 @@ import FormularioPersonal from "./components/FormularioPersonal";
 import FormularioAcademico from "./components/FormularioAcademico";
 import FormularioExperiencia from "./components/FormularioExperiencia";
 import ResumenHojaVida from "./components/ResumenHojaVida";
+import PanelReclutador from "./components/PanelReclutador";
 import Footer from "./components/Footer";
 
 const hojaVidaInicial = {
@@ -65,19 +66,12 @@ function App() {
     );
   }
 
-  // ---------- Reclutador ----------
-  if (usuario.rol !== "aprendiz") {
+  // ---------- Reclutador: consulta de hojas de vida ----------
+  if (usuario.rol === "reclutador") {
     return (
       <div className="app">
         <Header usuario={usuario} onCerrarSesion={salir} />
-        <main className="contenedor-principal">
-          <section className="formulario-card">
-            <h2 className="formulario-titulo">Bienvenido, {usuario.nombre}</h2>
-            <p className="formulario-descripcion">
-              Panel del reclutador en construcción.
-            </p>
-          </section>
-        </main>
+        <PanelReclutador usuario={usuario} onSesionExpirada={salir} />
         <Footer />
       </div>
     );

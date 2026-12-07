@@ -72,3 +72,21 @@ export const iniciar_sesion = async (datos) => {
 };
 
 export default API_URL;
+
+// =========================================================
+// CONSULTAS DEL RECLUTADOR
+// =========================================================
+
+export const listar_hojas_vida = async () => {
+  return await apiRequest("/api/hojas-vida/listado");
+};
+
+export const buscar_hoja_vida_por_correo = async (correo) => {
+  return await apiRequest(
+    `/api/hojas-vida/correo/${encodeURIComponent(correo)}`
+  );
+};
+
+export const consultar_hoja_vida_completa = async (id) => {
+  return await apiRequest(`/api/hojas-vida/${id}/consulta_completa`);
+};

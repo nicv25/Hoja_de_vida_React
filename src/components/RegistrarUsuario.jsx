@@ -7,6 +7,7 @@ function RegistrarUsuario({ onRegistroExitoso, onIrALogin }) {
     correo: "",
     password: "",
     confirmarPassword: "",
+    rol: "aprendiz",
   });
   const [error, setError] = useState("");
   const [cargando, setCargando] = useState(false);
@@ -47,6 +48,7 @@ function RegistrarUsuario({ onRegistroExitoso, onIrALogin }) {
         nombre: formulario.nombre.trim(),
         correo: formulario.correo.trim(),
         password: formulario.password,
+        rol: formulario.rol,
       });
       const resultado = await respuesta.json();
 
@@ -74,11 +76,20 @@ function RegistrarUsuario({ onRegistroExitoso, onIrALogin }) {
           <span className="formulario-indicador">Nueva cuenta</span>
           <h2 className="formulario-titulo">Registrar usuario</h2>
           <p className="formulario-descripcion">
-            Crea tu cuenta de aprendiz para registrar tu hoja de vida.
+            Crea tu cuenta como aprendiz para registrar tu hoja de vida, o
+            como reclutador para consultar las hojas de vida registradas.
           </p>
         </div>
 
         <form className="formulario" onSubmit={enviar}>
+          <div className="campo">
+            <label>Tipo de cuenta</label>
+            <select value={formulario.rol} onChange={cambiar("rol")}>
+              <option value="aprendiz">Aprendiz</option>
+              <option value="reclutador">Reclutador</option>
+            </select>
+          </div>
+
           <div className="campo">
             <label>Nombre completo</label>
             <input

@@ -539,3 +539,37 @@ HABILIDADES POR EXPERIENCIA
   background-color: #3b82f6;
   border-color: #3b82f6;
 }
+
+/* =========================
+   PANEL DEL RECLUTADOR
+========================= */
+
+.tarjeta-candidato {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tarjeta-candidato-info {
+  min-width: 0;
+}
+
+/* El perfil se recorta a dos líneas en el listado */
+.perfil-candidato {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tarjeta-candidato .boton-primario {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .tarjeta-candidato {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
