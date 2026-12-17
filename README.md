@@ -1,16 +1,31 @@
-# React + Vite
+# Hoja de Vida React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend en React + Vite de un sistema de hojas de vida. Permite registrarse como aprendiz o reclutador, iniciar sesión y trabajar según el rol: el aprendiz llena y consulta su propia hoja de vida, y el reclutador consulta las hojas de vida registradas.
 
-Currently, two official plugins are available:
+Se conecta con el backend [Api_hoja_vida](https://github.com/nicv25/Api_hoja_vida). Proyecto de formación del SENA (ADSO), en desarrollo.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologías
 
-## React Compiler
+- React y Vite
+- JavaScript (JSX) y CSS
+- Consumo de API REST con fetch y autenticación con token JWT
+- Sesión guardada en localStorage
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades
 
-## Expanding the ESLint configuration
+- Registro e inicio de sesión de usuarios, con rol de aprendiz o reclutador.
+- Formularios por secciones: datos personales, formación académica y experiencia.
+- Resumen de la hoja de vida registrada.
+- Panel del reclutador para listar hojas de vida, buscarlas por correo y ver el detalle completo.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Cómo ejecutarlo
+
+1. Tener corriendo el backend [Api_hoja_vida](https://github.com/nicv25/Api_hoja_vida) en http://127.0.0.1:5000
+2. Instalar dependencias: `npm install`
+3. Iniciar el proyecto: `npm run dev`
+4. Abrir http://localhost:5173
+
+## Estructura
+
+- `src/components`: componentes de la interfaz (formularios, login, resumen, panel del reclutador).
+- `src/api.js`: peticiones al backend y manejo de la sesión.
